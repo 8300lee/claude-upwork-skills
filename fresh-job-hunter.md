@@ -35,8 +35,8 @@ Do not apply just to hit a daily quota.
 
 - **Title:** YOUR_UPWORK_TITLE
 - **Rate:** $YOUR_RATE/hr | **Location:** YOUR_LOCATION
-- **Core platforms:** n8n, Make.com, Claude/OpenAI API, Google Sheets, Airtable, HubSpot, API/webhooks, lead enrichment, CRM workflow automation
-- **Tracks:** Lead Generation & Outbound Outreach | n8n/Make Automation & AI Integration
+- **Core platforms:** PLATFORM_1, PLATFORM_2, PLATFORM_3, PLATFORM_4
+- **Tracks:** SERVICE_TRACK_1 | SERVICE_TRACK_2
 
 ---
 
@@ -86,7 +86,7 @@ If list/search/category pages return Cloudflare challenge or 403:
 - hourly $20-$50
 
 **Fresh-job exceptions:**
-- fixed $30-$50 allowed only for small bug fix / workflow fix / webhook fix / n8n node fix / Make scenario fix
+- fixed $30-$50 allowed only for small bug fix / workflow fix / integration fix / configured-tool fix
 - hourly $15-$20 allowed if posted very recently, proposals are low, and scope is clear
 - budget missing can stay as `观察`, but cannot be `优先投` unless the scope is tiny and client signal is strong
 
@@ -124,41 +124,35 @@ If list/search/category pages return Cloudflare challenge or 403:
 
 ## 搜索阶段（扩展版）
 
-搜三类关键词，覆盖三种客户语言。
+搜三类关键词，覆盖三种客户语言。以下关键词是模板示例；公开仓库中不要放入个人专用关键词配置。
 
 ### 分类页（快速扫）
 
 ```
-/freelance-jobs/n8n/
-/freelance-jobs/make-com/
-/freelance-jobs/marketing-automation/
-/freelance-jobs/lead-generation/
-/freelance-jobs/automation/
-/freelance-jobs/api-integration/
+/freelance-jobs/CATEGORY_1/
+/freelance-jobs/CATEGORY_2/
+/freelance-jobs/CATEGORY_3/
 ```
 
 ### 工具关键词
 
 ```
-n8n automation, n8n fix, make.com automation, make.com fix,
-zapier automation, hubspot automation, airtable automation,
-google sheets automation, webhook, api integration
+TOOL_KEYWORD_1, TOOL_KEYWORD_2, TOOL_KEYWORD_3,
+PLATFORM_KEYWORD_1, PLATFORM_KEYWORD_2, INTEGRATION_KEYWORD_1
 ```
 
 ### 痛点关键词
 
 ```
-qualified leads, lead follow up, CRM cleanup, manual data entry,
-manual research, sales follow up, email follow up, prospect research,
-lead qualification, inbound leads, sales admin
+BUSINESS_PAIN_KEYWORD_1, BUSINESS_PAIN_KEYWORD_2, BUSINESS_PAIN_KEYWORD_3,
+PROCESS_KEYWORD_1, PROCESS_KEYWORD_2, OUTPUT_KEYWORD_1
 ```
 
 ### 垂直场景关键词
 
 ```
-real estate leads, law firm intake, clinic follow-up, patient follow-up,
-insurance leads, mortgage leads, agency outreach, recruiting outreach,
-B2B appointment setting, LinkedIn prospecting
+VERTICAL_KEYWORD_1, VERTICAL_KEYWORD_2, VERTICAL_KEYWORD_3,
+BUYER_SCENE_KEYWORD_1, BUYER_SCENE_KEYWORD_2
 ```
 
 只打开 posted 0-3 小时内 + proposals <15 + visibly relevant 的 job。预算缺失不在列表阶段淘汰，进入详情页后再判断。初筛目标：5-10 条。
@@ -189,10 +183,10 @@ Score out of 100.
 - broad/long-term/vague: 0
 
 **D. Service fit, 20**
-- exact tool match (n8n/Make + CRM/Sheets/Airtable/HubSpot/lead/email/API): 20
-- exact business pain match (lead qualification, CRM cleanup, follow-up automation, prospect research, data entry automation): 20
-- automation/API/webhook/OpenAI related: 14
-- generic AI automation: 7
+- exact match with configured tools/platforms: 20
+- exact match with configured business pains: 20
+- adjacent technical or process match: 14
+- generic broad match: 7
 - excluded category: 0
 
 **E. Buyer/budget signal, 10**

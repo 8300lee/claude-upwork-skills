@@ -1,13 +1,13 @@
 # Claude Code Upwork Skills
 
-A set of 4 Claude Code skills for finding and evaluating Upwork jobs, optimized for automation and AI integration freelancers.
+A set of 4 Claude Code skills for finding and evaluating Upwork jobs. This repo is a template: replace the placeholder profile, keywords, and proposal examples with your own private configuration before use.
 
 ## Skills
 
 | Skill | Purpose | Trigger |
 |-------|---------|---------|
 | `fresh-job-hunter` | Scan 0-3h fresh jobs, low competition focus | `/追新单` |
-| `tool-job-hunter` | Search tool keywords (n8n, Make, Zapier, etc.) | `/搜工具单` |
+| `tool-job-hunter` | Search configurable tool keywords | `/搜工具单` |
 | `pain-job-hunter` | Search business pain + vertical scene keywords | `/搜痛点单` |
 | `job-search` | Final evaluation, scoring, and proposal writing | `/upwork` |
 

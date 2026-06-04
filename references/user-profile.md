@@ -1,6 +1,6 @@
 # User Profile
 
-Canonical profile for YOUR_NAME — shared by all 4 Upwork skills. Do NOT crawl profile page.
+Canonical placeholder profile shared by all 4 Upwork skills. Replace these values locally before use. Do NOT crawl profile page.
 
 ## Basic Info
 
@@ -11,19 +11,19 @@ Canonical profile for YOUR_NAME — shared by all 4 Upwork skills. Do NOT crawl 
 
 ## Skills
 
-Make.com, ChatGPT API, Claude, Lead Generation, Marketing Automation, API Integration, OpenAI Codex, n8n
+SKILL_1, SKILL_2, SKILL_3, SKILL_4
 
 ## Core Platforms
 
-n8n, Make.com, Claude/OpenAI API, Google Sheets, Airtable, HubSpot, API/webhooks, lead enrichment, AI outreach workflows, CRM workflow automation
+PLATFORM_1, PLATFORM_2, PLATFORM_3, PLATFORM_4
 
 ## Portfolio
 
-1. n8n human-in-the-loop outreach demo
-2. Multi-stage AI content pipeline
+1. PORTFOLIO_EXAMPLE_1
+2. PORTFOLIO_EXAMPLE_2
 
 ## Service Tracks
 
-**Track 1 — Lead Generation & Outbound Outreach:** prospecting automation, AI lead classification/enrichment, personalized cold email at scale
+**Track 1 — SERVICE_TRACK_1:** short description of relevant service area
 
-**Track 2 — Automation:** n8n/Make workflows, AI integration, process automation
+**Track 2 — SERVICE_TRACK_2:** short description of relevant service area

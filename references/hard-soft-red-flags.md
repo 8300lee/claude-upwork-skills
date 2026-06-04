@@ -96,8 +96,8 @@ Skip these job types entirely:
 GoHighLevel is NOT a core platform for the user.
 
 **Keep as candidate only when:**
-- GHL is one endpoint in a Make/n8n/API integration, or
-- the job is a tiny workflow fix, webhook fix, routing fix, or review/follow-up automation with clear scope.
+- the non-core platform is one endpoint in a configured-tool integration, or
+- the job is a tiny workflow fix, integration fix, routing fix, or review/follow-up workflow with clear scope.
 
 **Soft red flag:**
 - GHL is involved but not the main required expertise.
@@ -110,7 +110,7 @@ GoHighLevel is NOT a core platform for the user.
 
 **Proposal guidance:**
 - Do not claim to be a GHL specialist.
-- Position around Make/n8n/API workflow logic, lead follow-up automation, review request automation, and CRM integration.
+- Position around configured-tool workflow logic, review steps, routing, and destination-system integration.
 
 ---
 

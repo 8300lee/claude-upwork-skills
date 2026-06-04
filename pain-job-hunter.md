@@ -1,8 +1,7 @@
 ---
 name: upwork-pain-job-hunter
 description: |
-  Upwork 痛点型候选发现。搜业务痛点关键词（lead qualification, CRM cleanup, follow-up, manual research 等）
-  和垂直场景关键词（real estate, law firm, clinic, insurance 等），把客户问题翻译成自动化机会。
+  Upwork 痛点型候选发现。搜用户配置的业务痛点关键词和垂直场景关键词，把客户问题翻译成候选机会。
   输出候选 job 列表供 upwork-job-search 做最终评估。
   触发方式：/搜痛点单、「搜业务痛点」「找流程优化单」
 ---
@@ -13,7 +12,7 @@ description: |
 
 This skill finds candidates by business pain and vertical scene keywords. It translates client problems into automation opportunities. It does NOT make final decisions.
 
-核心洞察：客户不搜索 n8n/Make，他们描述自己的业务问题。你的工作是识别"这个人的问题可以用自动化解决"，然后把它作为候选提交给 evaluator。
+核心洞察：客户不一定搜索你的工具名，他们描述自己的业务问题。你的工作是识别"这个人的问题可以用你的服务解决"，然后把它作为候选提交给 evaluator。
 
 ---
 
@@ -23,8 +22,8 @@ This skill finds candidates by business pain and vertical scene keywords. It tra
 
 - **Title:** YOUR_UPWORK_TITLE
 - **Rate:** $YOUR_RATE/hr | **Location:** YOUR_LOCATION
-- **Core platforms:** n8n, Make.com, Claude/OpenAI API, Google Sheets, Airtable, HubSpot, API/webhooks, lead enrichment, CRM workflow automation
-- **Tracks:** Lead Generation & Outbound Outreach | n8n/Make Automation & AI Integration
+- **Core platforms:** PLATFORM_1, PLATFORM_2, PLATFORM_3, PLATFORM_4
+- **Tracks:** SERVICE_TRACK_1 | SERVICE_TRACK_2
 
 ---
 
@@ -33,51 +32,24 @@ This skill finds candidates by business pain and vertical scene keywords. It tra
 ### Tier 1 — 业务痛点
 
 ```
-qualified leads
-lead qualification
-lead follow up
-sales follow up
-lead nurturing
-prospect research
-manual lead research
-CRM cleanup
-CRM data entry
-sales admin
-inbound leads
-outbound process
-email follow up
-cold email personalization
-sales pipeline
-appointment follow up
-manual data entry
-lead response time
-spreadsheet automation
-data entry automation
-workflow automation
+BUSINESS_PAIN_KEYWORD_1
+BUSINESS_PAIN_KEYWORD_2
+BUSINESS_PAIN_KEYWORD_3
+PROCESS_KEYWORD_1
+PROCESS_KEYWORD_2
+OUTPUT_KEYWORD_1
+OUTPUT_KEYWORD_2
 ```
 
 ### Tier 2 — 垂直场景
 
 ```
-real estate leads
-real estate follow up
-insurance leads
-insurance quote follow up
-law firm intake
-legal intake automation
-clinic follow up
-patient follow up
-appointment reminder
-agency lead generation
-agency outreach
-B2B appointment setting
-recruiting outreach
-candidate outreach
-LinkedIn prospecting
-SaaS outbound
-mortgage leads
-home service leads
-local business leads
+VERTICAL_KEYWORD_1
+VERTICAL_KEYWORD_2
+VERTICAL_KEYWORD_3
+BUYER_SCENE_KEYWORD_1
+BUYER_SCENE_KEYWORD_2
+BUYER_SCENE_KEYWORD_3
 ```
 
 ---
@@ -86,7 +58,7 @@ local business leads
 
 不限于特定分类页。组合使用：
 
-1. 默认分类页：`/freelance-jobs/lead-generation/`、`/freelance-jobs/marketing-automation/`、`/freelance-jobs/data-entry/`
+1. 默认分类页：`/freelance-jobs/CATEGORY_1/`、`/freelance-jobs/CATEGORY_2/`、`/freelance-jobs/CATEGORY_3/`
 2. Upwork 站内搜索（如果有）：用 Tier 1 和 Tier 2 关键词逐一搜索
 3. 分类页浏览时，用关键词过滤标题和摘要
 
@@ -96,15 +68,15 @@ local business leads
 
 ## 判断逻辑
 
-即使 job 完全没有出现 n8n / Make / Claude，也可以作为候选，但必须先通过 Automation Intent Strength 判断。以下问题可作为候选信号：
+即使 job 完全没有出现你的工具名，也可以作为候选，但必须先通过 Intent Strength 判断。以下问题可作为候选信号：
 
 - 重复人工流程（manual / repetitive / every day / copy paste）
-- lead / prospect / CRM / spreadsheet / follow-up / outreach
+- configured business objects, records, source systems, destination systems, or repeated handoffs
 - 手动 research / data cleanup / data entry
 - 需要更快响应 inbound lead
-- 需要把 raw leads 变成 qualified leads
+- 需要把 raw input 变成 qualified / structured output
 - 需要 follow-up draft / email draft / reply workflow
-- 需要 CRM / Google Sheets / Airtable 更新
+- 需要更新 configured destination system
 
 ---
 
@@ -115,10 +87,10 @@ local business leads
 如果涉及以下内容，保留为候选：
 - intake automation
 - follow-up automation
-- lead qualification
-- CRM update
+- configured qualification step
+- destination-system update
 - email/SMS draft
-- spreadsheet-to-CRM workflow
+- source-to-destination workflow
 - prospect research that can be automated
 
 ### 排除（Reject）
@@ -128,7 +100,7 @@ local business leads
 - commission-only sales
 - media buying / Meta ads
 - VA data entry with no automation angle
-- industry license required（e.g. "must have real estate license"）
+- industry license required
 - local-only / onsite
 
 ---
@@ -137,16 +109,16 @@ local business leads
 
 | 痛点信号 | 自动化角度 | 可能工具栈 |
 |----------|-----------|-----------|
-| "need qualified leads" | Lead scoring + enrichment | n8n/Make + Claude + Sheets |
-| "tired of manual data entry" | API/webhook + data pipeline | Make + Airtable/Sheets |
-| "follow up with leads" | Automated email/SMS sequence | n8n/Make + email API + CRM |
-| "clean up our CRM" | Dedupe + enrichment pipeline | n8n + Claude + HubSpot |
-| "manual research on prospects" | AI research + enrichment | n8n + Claude/OpenAI + Sheets |
-| "leads falling through cracks" | Lead routing + notification | Make + Slack/email + CRM |
-| "need faster lead response" | Real-time lead alert + auto-draft | n8n + Slack/Gmail + Sheets |
-| "sales team doing admin work" | CRM auto-update + task generation | n8n/Make + HubSpot + Slack |
-| "inbound leads not tracked" | Form → CRM → notification pipeline | Make + webhook + CRM |
-| "email follow-up takes too long" | AI draft + scheduled send | n8n + Claude + Gmail API |
+| "need better qualified records" | scoring + enrichment | TOOL_1 + PLATFORM_1 |
+| "tired of manual data entry" | integration + data pipeline | TOOL_1 + PLATFORM_2 |
+| "follow up takes too long" | triggered follow-up workflow | TOOL_2 + PLATFORM_3 |
+| "records are messy" | dedupe + cleanup pipeline | TOOL_1 + PLATFORM_4 |
+| "manual research takes hours" | research + enrichment workflow | TOOL_3 + PLATFORM_1 |
+| "items fall through the cracks" | routing + notification workflow | TOOL_2 + PLATFORM_2 |
+| "need faster response" | real-time alert + draft step | TOOL_1 + PLATFORM_3 |
+| "team spends too much time on admin" | auto-update + task generation | TOOL_2 + PLATFORM_4 |
+| "inputs are not tracked" | source → destination → notification pipeline | TOOL_1 + PLATFORM_1 |
+| "drafting takes too long" | draft + review workflow | TOOL_3 + PLATFORM_2 |
 
 ---
 
@@ -180,7 +152,7 @@ Classify each pain-type job by automation intent.
 
 ### Strong automation intent
 Keep as candidate:
-- Client explicitly mentions automation, workflow, system, CRM integration, AI, API, Zapier, Make, n8n, auto follow-up, auto routing, or reducing manual work through tools.
+- Client explicitly mentions configured tools, workflows, integrations, reducing manual work, or moving data between systems.
 - Client describes a repeatable input → process → output workflow.
 - Client asks to build or improve a system, not just perform manual work.
 
@@ -195,7 +167,7 @@ Mark as 观察, not strong candidate:
 Do not include as candidate:
 - Pure VA/manual role with no automation angle.
 - Low-budget role where client clearly wants human labor.
-- GHL-only operator role unless it is a tiny workflow fix or explicit Make/n8n/API integration.
+- Non-core platform operator role unless it is a tiny workflow fix or explicit configured-tool integration.
 
 **Rule:**
 - Only Strong automation intent should be treated as normal candidates.

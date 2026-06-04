@@ -28,7 +28,7 @@ This skill is the final evaluator and proposal writer for Upwork jobs. It can in
 
 | # | Skill | 角色 | 触发 |
 |---|-------|------|------|
-| 1 | `upwork-tool-job-hunter` | 搜工具关键词（n8n, Make, Zapier, HubSpot 等），输出候选 | /搜工具单 |
+| 1 | `upwork-tool-job-hunter` | 搜用户配置的工具关键词，输出候选 | /搜工具单 |
 | 2 | `upwork-pain-job-hunter` | 搜业务痛点 + 垂直场景关键词，翻译成自动化机会，输出候选 | /搜痛点单 |
 | 3 | `upwork-fresh-job-hunter` | 追 0-3 小时新单，覆盖 tool+pain+vertical 三类关键词，快速评分 | /追新单 |
 | 4 | **`upwork-job-search`（本 skill）** | 接收候选，做最终决策、评分排序、写完整 proposal | /upwork |
@@ -57,9 +57,9 @@ This skill is the final evaluator and proposal writer for Upwork jobs. It can in
 
 - **Title:** YOUR_UPWORK_TITLE
 - **Rate:** $YOUR_RATE/hr | **Location:** YOUR_LOCATION
-- **Core platforms:** n8n, Make.com, Claude/OpenAI API, Google Sheets, Airtable, HubSpot, API/webhooks, lead enrichment, CRM workflow automation
-- **Track 1:** Lead Generation & Outbound Outreach — prospecting automation, AI lead classification/enrichment, personalized cold email at scale
-- **Track 2:** Automation — n8n/Make workflows, AI integration, process automation
+- **Core platforms:** PLATFORM_1, PLATFORM_2, PLATFORM_3, PLATFORM_4
+- **Track 1:** SERVICE_TRACK_1
+- **Track 2:** SERVICE_TRACK_2
 
 ---
 

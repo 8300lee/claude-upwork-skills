@@ -1,9 +1,8 @@
 ---
 name: upwork-tool-job-hunter
 description: |
-  Upwork 工具型候选发现。搜工具关键词（n8n, Make, Zapier, HubSpot, Airtable, API, webhook），
-  输出候选 job 列表供 upwork-job-search 做最终评估。
-  触发方式：/搜工具单、「搜工具关键词」「找 n8n/Make 单」
+  Upwork 工具型候选发现。搜用户配置的工具关键词，输出候选 job 列表供 upwork-job-search 做最终评估。
+  触发方式：/搜工具单、「搜工具关键词」
 ---
 
 # Upwork Tool Job Hunter
@@ -20,30 +19,24 @@ This skill finds candidates by tool keywords. It does NOT make final decisions. 
 
 - **Title:** YOUR_UPWORK_TITLE
 - **Rate:** $YOUR_RATE/hr | **Location:** YOUR_LOCATION
-- **Core platforms:** n8n, Make.com, Claude/OpenAI API, Google Sheets, Airtable, HubSpot, API/webhooks, lead enrichment, CRM workflow automation
-- **Tracks:** Lead Generation & Outbound Outreach | n8n/Make Automation & AI Integration
+- **Core platforms:** PLATFORM_1, PLATFORM_2, PLATFORM_3, PLATFORM_4
+- **Tracks:** SERVICE_TRACK_1 | SERVICE_TRACK_2
 
 ---
 
 ## 搜索关键词
 
-搜以下关键词覆盖工具型客户：
+搜以下关键词覆盖工具型客户。以下是模板占位符；请在本地替换为自己的关键词，不建议提交到公开仓库：
 
 ```
-n8n automation
-n8n workflow
-n8n fix
-make.com automation
-make.com scenario
-make.com fix
-zapier automation
-hubspot automation
-airtable automation
-google sheets automation
-webhook automation
-api integration
-workflow fix
-automation bug
+TOOL_KEYWORD_1
+TOOL_KEYWORD_2
+TOOL_KEYWORD_3
+PLATFORM_KEYWORD_1
+PLATFORM_KEYWORD_2
+INTEGRATION_KEYWORD_1
+INTEGRATION_KEYWORD_2
+BUGFIX_KEYWORD_1
 ```
 
 ---
@@ -53,21 +46,16 @@ automation bug
 默认搜索以下 Upwork 分类页：
 
 ```
-/freelance-jobs/n8n/
-/freelance-jobs/make-com/
-/freelance-jobs/marketing-automation/
-/freelance-jobs/hubspot/
-/freelance-jobs/airtable/
-/freelance-jobs/automation/
-/freelance-jobs/api-integration/
+/freelance-jobs/CATEGORY_1/
+/freelance-jobs/CATEGORY_2/
+/freelance-jobs/CATEGORY_3/
 ```
 
-如果 `make-com`、`hubspot`、`airtable` 不存在独立分类页（404/重定向/无有效 job card），fallback：
+如果某些配置分类页不存在（404/重定向/无有效 job card），fallback：
 
 ```
-/freelance-jobs/automation/
-/freelance-jobs/api-integration/
-/freelance-jobs/chatgpt/
+/freelance-jobs/CATEGORY_4/
+/freelance-jobs/CATEGORY_5/
 ```
 
 ---
@@ -138,7 +126,7 @@ If list/search/category pages return Cloudflare challenge or 403:
 | **Posted** | X min/hours ago |
 | **Budget** | $XX fixed 或 $XX-$XX/hr |
 | **Proposals** | XX |
-| **Tool Mentioned** | n8n / Make / Zapier / HubSpot / Airtable / API / webhook / ... |
+| **Tool Mentioned** | [configured tool/platform keyword] |
 | **Workflow Described** | [brief summary of what the client wants automated] |
 | **Likely Deliverable** | [1-sentence guess at the final deliverable] |
 | **Hard Red Flags** | [any clear hard red flags noticed in list view, or "无"] |
